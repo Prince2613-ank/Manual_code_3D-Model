@@ -178,6 +178,18 @@
   const resetBtn = document.getElementById('resetBtn');
 
   let currentUrl = null;
+  const DEFAULT_GLB = './2BHK_House_Final.glb';
+
+  viewer.addEventListener('error', () => {
+    if (viewer.src === DEFAULT_GLB) {
+      filenameLabel.textContent = 'No file loaded';
+      dropzone.style.display = 'flex';
+    }
+  });
+
+  viewer.src = DEFAULT_GLB;
+  filenameLabel.textContent = '2BHK_House_Final.glb';
+  dropzone.style.display = 'none';
 
   function loadFile(file) {
     if (!file) return;
